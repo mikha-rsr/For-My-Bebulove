@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Yuyik 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Quicksand', sans-serif;
+        background: linear-gradient(135deg, #cfe9f7, #e6f7ff, #dff3ff);
+        text-align: center;
+        color: #3a6f8f;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    .container {
+        padding: 40px 20px;
+        position: relative;
+        z-index: 2; /* content above hearts */
+    }
+
+    h1 {
+        font-size: 2.3em;
+        margin-bottom: 5px;
+    }
+
+    h2 {
+        font-weight: 400;
+        margin-bottom: 30px;
+        font-size: 1.3em;
+    }
+
+    .love-box {
+        background: #ffffffcc;
+        backdrop-filter: blur(12px);
+        border-radius: 25px;
+        padding: 30px 20px 35px;
+        max-width: 420px;
+        margin: auto;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        position: relative;
+        z-index: 2;
+    }
+
+    /* POLAROID */
+    .polaroid {
+        display: inline-block;
+        background: white;
+        padding: 10px 10px 40px 10px;
+        border-radius: 6px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        margin-bottom: 20px;
+        transform: rotate(-2deg);
+        transition: 0.3s ease;
+        cursor: pointer;
+    }
+
+    .polaroid img {
+        width: 170px;
+        border-radius: 4px;
+    }
+
+    .polaroid:hover {
+        transform: rotate(0deg) scale(1.05);
+    }
+
+    .caption {
+        margin-top: 10px;
+        font-size: 0.85em;
+        color: #6aaed6;
+    }
+
+    /* BUTTONS */
+    .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 25px;
+        background-color: #9ed6f5;
+        color: white;
+        font-size: 0.9em;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #7fc8ec;
+        transform: scale(1.07);
+    }
+
+    /* HUG + KISS POPUP */
+    .love-popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background: white;
+        padding: 25px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        font-size: 1.2em;
+        z-index: 1000;
+        transition: 0.3s ease;
+    }
+
+    .love-popup.show {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* FLOATING HEARTS */
+    .floating-heart {
+        position: fixed;
+        font-size: 16px;
+        animation: floatHeart linear infinite;
+        pointer-events: none;
+        opacity: 0.7;
+        z-index: 1; /* behind content */
+    }
+
+    @keyframes floatHeart {
+        0% { transform: translateY(100vh) scale(0.8); opacity: 0.7; }
+        50% { transform: translateY(50vh) scale(1); opacity: 1; }
+        100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* POEM STYLE */
+    #poem {
+        font-size: 1em;
+        line-height: 1.6em;
+        color: #3a6f8f;
+        margin: 20px 0 30px 0;
+        white-space: pre-line; /* preserve line breaks */
+        font-weight: 500;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Valentine's Day, My Love! 💙</h1>
+    <h2>I love you — always have, and always will.</h2>
+
+    <div class="love-box">
+        <div class="polaroid" onclick="makeHearts()">
+            <img src="US.jpg" alt="Me and Dangdang">
+            <div class="caption">🤍</div>
+        </div>
+
+        <div id="poem">
+How do I love thee? Let me count the ways.  
+I love thee to the depth and breadth and height  
+My soul can reach, when feeling out of sight  
+For the ends of being and ideal grace.  
+— Elizabeth Barrett Browning
+        </div>
+
+        <div class="button-group">
+            <button onclick="nextReason()">Why I Love You 💭</button>
+            <button onclick="showSecret()">Message For You ✨</button>
+            <button onclick="sendHug()">Tap For My Hug 🤗</button>
+            <button onclick="sendKiss()">Tap For My Kiss 💋</button>
+        </div>
+
+        <p id="reasonText"></p>
+        <p id="secretMessage" class="hidden">
+To My Dearest Dangdang, My Bebulove! May this simple message makes you smile. Thank you for the way you make the simple moments feel special — your giggles, your warmth, the gentle way you call me “Kay.” You mean so much to me, and I'll forever thank God that you exist.🤍 Love, M
+        </p>
+
+        <p id="loveAnswer" class="hidden"></p>
+    </div>
+</div>
+
+<div id="lovePopup" class="love-popup"></div>
+
+<script>
+    // REASONS
+    const reasons = [
+        "Because your smiles and giggles make my entire day better 🌼",
+        "Because you care for me with all your heart 💗",
+        "Because you make me feel safe 💙",
+        "Because you are my Dangdang 💕",
+        "Because I'll always choose to love you 🤍 ✨"
+    ];
+    let reasonIndex = 0;
+
+    function nextReason() {
+        document.getElementById("secretMessage").classList.add("hidden");
+        document.getElementById("reasonText").innerHTML = reasons[reasonIndex];
+        reasonIndex = (reasonIndex + 1) % reasons.length;
+    }
+
+    function showSecret() {
+        document.getElementById("reasonText").innerHTML = "";
+        document.getElementById("secretMessage").classList.toggle("hidden");
+    }
+
+    // CREATE HEARTS
+    function makeHearts() {
+        for (let j = 0; j < 6; j++) {
+            let heart = document.createElement("div");
+            heart.classList.add("floating-heart");
+            heart.innerHTML = "💙";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.fontSize = 14 + Math.random() * 12 + "px";
+            heart.style.animationDuration = 6 + Math.random() * 6 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 12000);
+        }
+    }
+
+    // HUG
+    function sendHug() {
+        showPopup("🤗 Big warm hug sent to youuu!");
+        burstEmoji("🤗");
+    }
+
+    // KISS
+    function sendKiss() {
+        showPopup("💋 Mwaaa! Kiss delivered with love!");
+        burstEmoji("💋");
+    }
+
+    function showPopup(text) {
+        const popup = document.getElementById("lovePopup");
+        popup.innerHTML = text;
+        popup.classList.add("show");
+        setTimeout(() => popup.classList.remove("show"), 2000);
+    }
+
+    function burstEmoji(symbol) {
+        for (let k = 0; k < 8; k++) {
+            let el = document.createElement("div");
+            el.classList.add("floating-heart");
+            el.innerHTML = symbol;
+            el.style.left = Math.random() * window.innerWidth + "px";
+            el.style.fontSize = 16 + Math.random() * 12 + "px";
+            el.style.animationDuration = 4 + Math.random() * 4 + "s";
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 8000);
+        }
+    }
+
+    // START FLOATING HEARTS ON PAGE LOAD
+    window.onload = function() {
+        for (let i = 0; i < 25; i++) makeHearts();
+        setInterval(makeHearts, 2000); // continuously spawn hearts
+    };
+</script>
+
+</body>
+</html>
